@@ -1372,7 +1372,7 @@ class AsyncNFTSocket(AsyncNetlinkSocket):
             # Only throw an error when the request fails. For now,
             # do not return anything.
         else:
-            return self.request_get(msg, msg['header']['type'], flags)[0]
+            return (await self.request_get(msg, msg['header']['type'], flags))[0]
 
 
 # call nft describe "data_type" for more information
